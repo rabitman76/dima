@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 제200차 디마공 교수님 영역 자가평가 v4</title>
+    <style>
+        :root {
+            --bg-color: #abc1d1;
+            --card-bg: #ffffff;
+            --point-color: #fee500;
+            --text-color: #333333;
+            --accent-red: #ff4d4d;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            border: 2px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #ffffff;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px dashed #333;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 5px 0;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .header .sub-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .info-table td {
+            border: 1px solid #333;
+            padding: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .quiz-section {
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .prof-title {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--text-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .prof-tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: #fff;
+        }
+
+        .tag-geonmin { background-color: #4a90e2; }
+        .tag-hyemin { background-color: #e91e63; }
+        .tag-jinyong { background-color: #2c3e50; }
+        .tag-pilhyun { background-color: #2ecc71; }
+        .tag-eunyoung { background-color: #9b59b6; }
+
+        .question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .options label {
+            display: block;
+            background: #f0f0f0;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .options label:hover {
+            background: #e2e2e2;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .options input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #000;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background: var(--text-color);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: #555;
+        }
+
+        /* 画面中央ポップ업(모달) 스타일 추가 */
+        .modal-overlay {
+            display: none; /* 기본적으로 숨김 */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* 배경 어둡게 */
+            backdrop-filter: blur(4px); /* 배경 흐림 효과 */
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .result-box {
+            background: var(--point-color);
+            border: 3px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+        }
+
+        .result-grade {
+            font-size: 54px;
+            font-weight: bold;
+            color: var(--accent-red);
+            margin: 10px 0;
+            text-shadow: 1px 1px 0px #000;
+        }
+
+        .result-comment {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            white-space: pre-line;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .btn-restart {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+        }
+
+        .btn-restart:hover {
+            background: #555;
+            transform: scale(1.02);
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="sub-title">2026 학년도 디지털마케팅공학전공 심층 진단 고사</div>
+        <h1>디마공 교수님 영역 (100점 만점)</h1>
+        <div class="sub-title" style="color: var(--accent-red); font-weight: bold;">※ 사악한(?) 말버릇 분석 기반 문항 총 10개 수록</div>
+        
+        <table class="info-table">
+            <tr>
+                <td style="width: 20%; background:#eee;">교시</td>
+                <td style="width: 30%;">제 2 교시</td>
+                <td style="width: 20%; background:#eee;">성명</td>
+                <td style="width: 30%;">자가진단 수험생</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <form id="quizForm">
+            
+            <div class="card">
+                <div class="prof-title">
+                    <span>이건민 교수님 영역 (1)</span>
+                    <span class="prof-tag tag-geonmin">종료 시간의 비밀</span>
+                </div>
+                <div class="question">Q1. 이건민 교수님이 "오늘은 일찍 끝내줄게"라고 말씀하셨을 때의 실제 속뜻과 당신의 행동은?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="10"> <span>정규 시간보다 2~5분 일찍 끝내주시는 엄청난 배려임을 직감하고 감사히 수업에 집중했다.</span></label>
+                    <label><input type="radio" name="q1" value="7"> <span>내심 30분 일찍 끝날 줄 알고 행복한 상상을 하다가 현실의 벽을 깨달았다.</span></label>
+                    <label><input type="radio" name="q1" value="4"> <span>진짜 일찍 끝내줄 줄 알고 지난주 복습 발표 준비를 안 해갔다가 낭패를 보았다.</span></label>
+                    <label><input type="radio" name="q1" value="1"> <span>"그냥 아무 말이나 하신 거겠지" 하며 과감하게 자체휴학을 감행했다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>이건민 교수님 영역 (2)</span>
+                    <span class="prof-tag tag-geonmin">의견 존중 경보</span>
+                </div>
+                <div class="question">Q2. 이건민 교수님이 수업 중 자상한 미소로 "이건 제 좋은 의견이에요~"라며 새로운 과제나 실습 방식을 제안하셨을 때, 당신의 올바른 자세는?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="10"> <span>'틀린 대답을 맞다고 해주시는 것도 한계에 도달하신 학과장님의 마지막 자비심 섞인 가이드라인이구나!'라며 즉시 필기하고 전적으로 수용한다.</span></label>
+                    <label><input type="radio" name="q2" value="7"> <span>좋은 의견이긴 한데... 혹시 대답 잘못했다가 "그냥 자휴하고 학교 나오지 마라" 청천벽력 멘트가 날아올까 봐 조용히 눈치를 살핀다.</span></label>
+                    <label><input type="radio" name="q2" value="4"> <span>'진짜 순수한 의견이시겠지'라고 철없이 믿고, 속으로 찬반 투표를 고민하며 고개만 대충 끄덕인다.</span></label>
+                    <label><input type="radio" name="q2" value="1"> <span>"교수님 의견이시니 저는 제 의견대로 대충 하겠습니다"라며 딴짓을 지속한다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>권혜민 교수님 영역 (1)</span>
+                    <span class="prof-tag tag-hyemin">컷편집의 무게</span>
+                </div>
+                <div class="question">Q3. 권혜민 교수님이 "과제는 컷편집이랑 오디오 효과만 주는 법 다 알죠? 간단하게 내세요"라고 하셨을 때의 대처는?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="10"> <span>간단하게 내라고 하셨지만 엄격하게 평가할 것임을 알기에 밤을 새워 완벽하게 연출했다.</span></label>
+                    <label><input type="radio" name="q3" value="7"> <span>교수님 혈압이 같이 컷(Cut)당하지 않도록 최소한의 자막 싱크와 오디오는 정성껏 맞췄다.</span></label>
+                    <label><input type="radio" name="q3" value="4"> <span>진짜 컷만 대충 치고 자막 싱크는 다 밀린 채로 '에라 모르겠다' 하고 제출해 버렸다.</span></label>
+                    <label><input type="radio" name="q3" value="1"> <span>'이 정도는 벼락치기로 10분 컷 가능하지!'라며 마감 직전까지 과제창도 안 열었다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>권혜민 교수님 영역 (2)</span>
+                    <span class="prof-tag tag-hyemin">진정한 꾸준함</span>
+                </div>
+                <div class="question">Q4. 권혜민 교수님이 시험 한 달 전부터 "미리 꾸준히 공부하면 됩니다"라고 경고하셨을 때, 당신이 보여준 '꾸준함'의 실체는?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="10"> <span>[미리 공부함] '벼락치기로 절대 못 할 만큼 시험 양이 많다'는 속뜻을 즉시 간파하고 매주 꾸준히 복습을 쌓아 올렸다.</span></label>
+                    <label><input type="radio" name="q4" value="7"> <span>[조금씩 함] "아직 시간 많네~"라고 방심은 조금 했지만, 그래도 매주 강의 자료를 열어보며 꾸준히 양심의 가책은 느꼈다.</span></label>
+                    <label><input type="radio" name="q4" value="4"> <span>[벼락치기 함] 시험 전날 밤 11시부터 다음 날 새벽 5시까지 쉬지 않고 눈에 불을 켜며 '꾸준히' 마우스를 클릭했다.</span></label>
+                    <label><input type="radio" name="q4" value="1"> <span>[꾸준히 안 함] 시험 직전까지 꾸준하게 잠을 청하고 꾸준하게 평정심을 유지하며 놀았다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>고진용 교수님 영역 (1)</span>
+                    <span class="prof-tag tag-jinyong">조기퇴근의 조건</span>
+                </div>
+                <div class="question">Q5. 고진용 교수님이 "오늘 교안 다 하면 일찍 퇴근시켜 드릴게요"라고 하셨을 때의 올바른 실습 자세는?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="10"> <span>"다 안 끝내면 일찍 안 보내준다"는 미소 속 무서운 진실을 알고 3시간 이상 미친 듯이 실습했다.</span></label>
+                    <label><input type="radio" name="q5" value="7"> <span>조기퇴근이라는 희망 고문에 속아 넘어가며 교안을 눈으로 바쁘게 따라갔다.</span></label>
+                    <label><input type="radio" name="q5" value="4"> <span>'진짜 일찍 끝나겠지?' 생각하며 교안을 대충 대충 쓱 보고 스마트폰을 만지작거렸다.</span></label>
+                    <label><input type="radio" name="q5" value="1"> <span>교안은 뒷전이고 단체 카톡방에 "디마공 야호~ 맛떼루요~"를 연호하며 축제 분위기를 즐겼다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>고진용 교수님 영역 (2)</span>
+                    <span class="prof-tag tag-jinyong">읽어보기의 범위</span>
+                </div>
+                <div class="question">Q6. 고진용 교수님이 슬라이드를 휙 넘기시며 유쾌하게 "이 부분은 그냥 한번 읽어보면 됩니다~"라고 선언하셨을 때, 당신의 행동은?</div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="10"> <span>[꼼꼼히 봤다] '한번 읽어보라 = 시험에 무조건 내거나 실습의 핵심 베이스다'로 완벽 변환하여 토씨 하나, 스크린샷 하나 안 빼놓고 현미경 보듯 꼼꼼히 분석했다.</span></label>
+                    <label><input type="radio" name="q6" value="7"> <span>[한번 정말 읽어봤다] 교수님의 미소 뒤에 숨겨진 무게감을 감지하고, 딴짓을 멈춘 채 경건한 마음으로 텍스트 전체를 처음부터 끝까지 정독으로 딱 1회 완독했다.</span></label>
+                    <label><input type="radio" name="q6" value="4"> <span>[슬적봤다] 교수님의 마우스 커서 움직임에 맞춰 영혼 없는 눈빛으로 화면을 쓱- 훑으며 3초 만에 뇌에서 휘발시키는 슬쩍보기를 시전했다.</span></label>
+                    <label><input type="radio" name="q6" value="1"> <span>[안봤다] "읽어보면 된다 = 안 봐도 시험에 안 나온다"로 빛의 속도로 필터링하고 즉시 창을 내린 뒤, 인스타 디마공 스토리 팔로우하러 떠났다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>윤필현 교수님 영역 (1)</span>
+                    <span class="prof-tag tag-pilhyun">간단한(?) 상세페이지</span>
+                </div>
+                <div class="question">Q7. 윤필현 교수님이 "오늘은 간단하게 광고 상세 페이지를 만들 겁니다"라고 하셨을 때의 실습 과정은?</div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="10"> <span>제미나이 프롬프트 빌딩부터 stitch 복붙, 피그마 연동, 구글 AI 스튜디오 앱 제작까지 물 흐르듯 마쳤다.</span></label>
+                    <label><input type="radio" name="q7" value="7"> <span>"너는 최고의 프로그래머이자 마케터야..." 프롬프트를 입력해 디자인을 가져오는 데까지 간신히 따라갔다.</span></label>
+                    <label><input type="radio" name="q7" value="4"> <span>간단하다는 말만 믿고 멍하니 있다가 폭풍처럼 몰아치는 수많은 툴의 향연에 정신을 잃었다.</span></label>
+                    <label><input type="radio" name="q7" value="1"> <span>프롬프트 한 줄 입력 창 켜놓고 "이하생략..." 상태의 노트북만 하염없이 바라보았다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>윤필현 교수님 영역 (2)</span>
+                    <span class="prof-tag tag-pilhyun">시험 범위의 진실</span>
+                </div>
+                <div class="question">Q8. 윤필현 교수님이 안경을 고쳐 쓰시며 레이저 눈빛으로 "시험문제는 수업에서 다 나옵니다!"라고 외치셨을 때, 당신이 느낀 진정한 시험 범위는?</div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="10"> <span>[숨소리빼고 모두가 시험 범위다] 교수님의 말 한마디, 실습 중 발생한 에러 대처법, 심지어 칠판에 흘려 쓰신 낙서와 교수님의 숨소리 패턴까지가 모조리 시험 범위임을 직감하고 미친 듯이 필기했다.</span></label>
+                    <label><input type="radio" name="q8" value="7"> <span>[교수님의 주요 설명에 집중한다] 수많은 AI 웹 페이지 연동 스킬 중에서 교수님이 삑삑 소리 내며 강조하신 핵심 메커니즘과 주요 설명 파트 위주로 영리하게 집중 공략했다.</span></label>
+                    <label><input type="radio" name="q8" value="4"> <span>[교재안에 있다] "에이, 아무리 그래도 결국 다 이론 교재 안에 있겠지"라며 교재만 냅다 붙잡고 읽었으나, 정작 시험지에 툴 실습 문제가 나와 동공 지진이 일어났다.</span></label>
+                    <label><input type="radio" name="q8" value="1"> <span>[모르겠다] 제미나이가 프롬프트 짜주고 피그마가 켜지는 순간부터 뇌 정지가 와서 "도대체 시험문제가 어디서 나온다는 건지 아예 모르겠다" 상태로 해탈했다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>엄은영 교수님 영역 (1)</span>
+                    <span class="prof-tag tag-eunyoung">하얀 점의 공포</span>
+                </div>
+                <div class="question">Q9. VS Code에서 코드를 수정해도 웹 화면이 바뀌지 않을 때, 당신이 가장 먼저 체크해야 하는 필수 행동은?</div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="10"> <span>상단 탭에 '하얀 점(저장 안 됨)'이 떠 있는지 확인하고 본능적으로 Ctrl+S를 연타했다.</span></label>
+                    <label><input type="radio" name="q9" value="7"> <span>오타를 방지하기 위해 교수님 말씀대로 안전하게 정답 코드를 복사해서 붙여넣기(복붙)했다.</span></label>
+                    <label><input type="radio" name="q9" value="4"> <span>저장은 안 눌러놓고 "코딩 너무 어려워요 ㅠㅠ" 라며 브라우저 새로고침만 무한으로 때렸다.</span></label>
+                    <label><input type="radio" name="q9" value="1"> <span>닫는 태그(>)를 빼먹었거나 이미지 폴더 경로를 엉뚱하게 써놓은 채 노트북 탓을 했다.</span></label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="prof-title">
+                    <span>엄은영 교수님 영역 (2)</span>
+                    <span class="prof-tag tag-eunyoung">난이도의 기준</span>
+                </div>
+                <div class="question">Q10. 엄은영 교수님이 에러 코드를 붙잡고 울고 있는 당신에게 "전혀 어려울 거 없어요~ 차근차근 확인해 보세요"라고 다독이실 때, 당신의 행동은?</div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="10"> <span>'전혀 어렵지 않은 건 오직 교수님 기준일 뿐!'임을 명심하고, 눈을 크게 뜬 뒤 이미지 경로 오타와 누락된 괄호가 없는지 코드 첫 줄부터 차근차근 역추적한다.</span></label>
+                    <label><input type="radio" name="q10" value="7"> <span>교수님이 주신 정답 힌트대로 내 코드를 일단 싹 지우고 가이드 텍스트를 한 땀 한 땀 조심스럽게 복사 붙여넣기(복붙)하며 처음부터 다시 세팅한다.</span></label>
+                    <label><input type="radio" name="q10" value="4"> <span>교수님의 따뜻한 미소에 위로만 받아 "아무튼 열심히 해야지~!"라고 정신승리한 뒤, 정작 중요한 파일 저장은 또 까먹고 멍하니 서 있는다.</span></label>
+                    <label><input type="radio" name="q10" value="1"> <span>"나는 차근차근 확인해도 절대 안 뜨던데..."라며 비주얼 스튜디오 코드 화면만 신경질적으로 새로고침하다가 결국 코딩의 길을 포기하려 한다.</span></label>
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="calculateGrade()">내 디마공 최종 성적 확인하기</button>
+        </form>
+    </div>
+</div>
+
+<div id="resultModal" class="modal-overlay">
+    <div class="result-box">
+        <h2 style="margin:0; font-size: 22px;">🎉 당신의 예측 성적 결과 🎉</h2>
+        <div id="gradeDisplay" class="result-grade">A+</div>
+        <div id="commentDisplay" class="result-comment">결과 멘트가 이곳에 출력됩니다.</div>
+        <button type="button" class="btn-restart" onclick="resetQuiz()">다시 도전하기 🔄</button>
+    </div>
+</div>
+
+<script>
+    function calculateGrade() {
+        const form = document.getElementById('quizForm');
+        let totalScore = 0;
+        let isAllChecked = true;
+
+        // 1번부터 10번 문항까지 체크 여부 및 점수 합산
+        for (let i = 1; i <= 10; i++) {
+            const val = form.elements['q' + i]?.value;
+            if (!val) {
+                isAllChecked = false;
+                break;
+            }
+            totalScore += parseInt(val);
+        }
+
+        // 예외 처리
+        if (!isAllChecked) {
+            alert("아직 풀지 않은 영역이 있습니다! 모든 교수님 영역의 문항을 풀어주세요.");
+            return;
+        }
+
+        const modal = document.getElementById('resultModal');
+        const gradeDisplay = document.getElementById('gradeDisplay');
+        const commentDisplay = document.getElementById('commentDisplay');
+
+        let grade = '';
+        let comment = '';
+
+        if (totalScore >= 95) {
+            grade = 'A+';
+            comment = '【 디마공 진정한 학과장급 마스터 】\n교수님들의 사악한 말버릇과 숨겨진 의도를 100% 꿰뚫고 계시군요!\n이건 제 좋은 의견인데, 당신은 이번 학기 무조건 전체 수석입니다.\nCtrl+S 리듬감, 완벽한 복붙 기술, 그리고 3시간 실습 견디기까지 모두 마스터하셨습니다.';
+        } else if (totalScore >= 80) {
+            grade = 'A';
+            comment = '【 우수한 고지능 마공인 】\n교수님들이 "일찍 끝내준다", "꾸준히 해라", "한번 읽어봐라" 고 할 때마다 본능적으로 위험 신호를 감지하고 미리 대처하는 스마트한 학생입니다.\n자막 싱크나 이미지 경로 때문에 교수님 혈압을 올릴 일은 절대 없을 우량주!';
+        } else if (totalScore >= 65) {
+            grade = 'B';
+            comment = '【 평범하고 성실한 디마공인 】\n교수님들의 눈치와 실습 가이드를 어느 정도 따라가고는 있지만, 가끔 "슬쩍 보기"를 시전하거나 하얀 점을 방치한 채 새로고침을 누르는 치명적인 실수를 저지르곤 하네요.\n오타를 줄이고 복붙을 생활화하면 바로 A등급으로 떡상합니다!';
+        } else if (totalScore >= 50) {
+            grade = 'C';
+            comment = '【 아슬아슬한 디마공 생존자 】\n"수업에서 다 나온다"고 하니 교재만 냅다 보거나, "전혀 어렵지 않다"는 말만 믿고 멍하니 계시진 않았나요?\n교수님들의 달콤한 미소 속에 감춰진 3시간 실습과 엄청난 과제량의 늪에서 정신을 똑바로 차려야 할 때입니다.';
+        } else if (totalScore >= 35) {
+            grade = 'D';
+            comment = '【 재수강과 교수님 면담 경계선 】\n교수님이 "읽어보면 된다"고 하실 때 인스타 팔로우하러 가고, "일찍 끝내준다"고 할 때 진짜 자휴를 때려버리는 대담함을 가지셨군요.\n"틀린 대답을 맞다고 해주는 것도 이젠 한계"라는 교수님의 목소리가 환청으로 들린다면 즉시 컴퓨터를 켜세요!';
+        } else {
+            grade = 'F';
+            comment = '【 학사경고 및 칠판 앞으로 호출 】\n"알아서 해석해" 라고 적힌 칠판 앞에서 엄격하게 평가를 기다리고 계시는 교수님들이 보입니다.\n(이하생략) 상태의 노트북을 덮어두고 카톡방에서 맛떼루요만 외치다간 F 폭탄을 피할 수 없습니다. 당장 복습 발표 준비하세요!';
+        }
+
+        // 결과창 업데이트 및 모달 정중앙 표시
+        gradeDisplay.innerText = grade;
+        commentDisplay.innerText = `총점: ${totalScore}점 / 100점 만점\n\n${comment}`;
+        modal.style.display = 'flex';
+    }
+
+    // 다시 시작하기 기능 (초기화 및 모달 닫기)
+    function resetQuiz() {
+        document.getElementById('quizForm').reset(); // 라디오 버튼 모두 초기화
+        document.getElementById('resultModal').style.display = 'none'; // 모달 닫기
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // 상단으로 부드럽게 스크롤
+    }
+</script>
+
+</body>
+</html>
